@@ -21,7 +21,7 @@ interface Props {
 
 const { pub, lang, thumb = false } = Astro.props;
 const authors = pub.authors.split(/,\s*/);
-const isPI = (name: string) => site.highlight_authors.includes(name.replace(/\*+$/, '').trim());
+const isPI = (name: string) => site.highlight_authors.includes(name.replace(/[*†]+$/, '').trim());
 const filterType = pub.type === 'preprint' || pub.type === 'thesis' ? 'other' : pub.type;
 const thumbSrc = thumb
   ? hasImage(pub.image)

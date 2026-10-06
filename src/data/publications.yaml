@@ -12,12 +12,14 @@
 #    image:   research/파일명.jpg (선택, 대표 그림)
 #    thrusts: [magnetic, medical, soft, design]   ← research.yaml 의 id. Research 페이지에 자동 연결
 #    selected: true   ← 홈 화면 "대표 논문"에 표시 (3~4편 권장)
-#    note:    "*Equal contribution" 등 (선택)
+#    note:    "*Equal contribution", "†Co-corresponding authors" 등 (선택)
+#             공동 교신저자는 이름 뒤에 †, 공동 1저자는 * 를 붙입니다.
 # ─────────────────────────────────────────────────────────────
 
 # ── 2026 ──
 - title: "A Hybrid Magnetic Actuation System for Single-Input Multistates Stabilization: Application to pH-Responsive Drug Delivery"
-  authors: Sejun Park, Hanbi Park, Suho Lee, Bohyeon Kim, Jiseong Ryu, ChangKyu Yoon, Donghoon Son
+  authors: Sejun Park, Hanbi Park, Suho Lee, Bohyeon Kim, Jiseong Ryu, ChangKyu Yoon†, Donghoon Son†
+  note: "†Co-corresponding authors"
   venue: Advanced Intelligent Systems
   details: e70531
   year: 2026
@@ -27,7 +29,8 @@
   selected: true
 
 - title: Ecoflex-hydrogel bilayer soft robot for pH-controlled drug protection and delivery
-  authors: Hanbi Park, Minseong Kim, Yeonjae Lee, Suho Lee, Jieun Kim, Jinseo Yoon, Eun Hui Jeong, Jiwoo Kim, Jun Dong Park, Jung Bok Lee, Donghoon Son, ChangKyu Yoon
+  authors: Hanbi Park, Minseong Kim, Yeonjae Lee, Suho Lee, Jieun Kim, Jinseo Yoon, Eun Hui Jeong, Jiwoo Kim, Jun Dong Park, Jung Bok Lee, Donghoon Son†, ChangKyu Yoon†
+  note: "†Co-corresponding authors"
   venue: Materials Today Bio
   details: 38, 103093
   year: 2026
