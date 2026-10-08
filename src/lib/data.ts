@@ -16,6 +16,7 @@ import projectsRaw from '../data/projects.yaml?raw';
 import talksRaw from '../data/talks.yaml?raw';
 import coursesRaw from '../data/courses.yaml?raw';
 import joinRaw from '../data/join.yaml?raw';
+import facilitiesRaw from '../data/facilities.yaml?raw';
 
 // ── shared field types ──────────────────────────────────────
 
@@ -169,6 +170,20 @@ const projectsSchema = z.array(
   }),
 );
 
+const facilitiesSchema = z.array(
+  z.object({
+    group: text,
+    items: z.array(
+      z.object({
+        name: z.string(),
+        kind: text.optional(),
+        photo: z.string().optional(),
+        specs: textList.optional(),
+      }),
+    ),
+  }),
+);
+
 const talksSchema = z.object({
   talks: z.array(z.object({ date: dateish, title: z.string(), venue: z.string(), link: z.string().optional() })).default([]),
   media: z.array(z.object({ date: dateish, title: z.string(), outlet: z.string(), link: z.string().optional() })).default([]),
@@ -217,6 +232,7 @@ export const people = load('people.yaml', peopleRaw, peopleSchema);
 export const research = load('research.yaml', researchRaw, researchSchema);
 export const courses = load('courses.yaml', coursesRaw, coursesSchema);
 export const joinInfo = load('join.yaml', joinRaw, joinSchema);
+export const facilities = load('facilities.yaml', facilitiesRaw, facilitiesSchema);
 export const { talks, media } = load('talks.yaml', talksRaw, talksSchema);
 
 const byDateDesc = <T extends { date: string }>(a: T, b: T) => b.date.localeCompare(a.date);

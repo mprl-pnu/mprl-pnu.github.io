@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import YouTube from '../components/YouTube.astro';
-import { research, publicationsFor, activeProjects, pastProjects, hasImage } from '../lib/data';
+import { research, publicationsFor, activeProjects, pastProjects, facilities, hasImage } from '../lib/data';
 import { type Lang, href, img, t, tx, txList } from '../lib/i18n';
 
 interface Props {
@@ -14,6 +14,7 @@ const projectGroups = [
   { label: t(lang, 'research.active'), items: activeProjects },
   { label: t(lang, 'research.past'), items: pastProjects },
 ].filter((g) => g.items.length > 0);
+const equipment = facilities.flatMap((g) => g.items.map((item) => ({ ...item, group: g.group })));
 ---
 
 <Base lang={lang} title={t(lang, 'research.title')} active="research">
@@ -32,6 +33,7 @@ const projectGroups = [
             </li>
           ))
         }
+        {facilities.length > 0 && <li><a class="chip" href="#facilities">{t(lang, 'research.facilities')}</a></li>}
         <li><a class="chip" href="#projects">{t(lang, 'research.projects')}</a></li>
       </ul>
     </div>
@@ -108,6 +110,45 @@ const projectGroups = [
         </section>
       );
     })
+  }
+
+  {
+    facilities.length > 0 && (
+      <section class="section section--soft" id="facilities">
+        <div class="container">
+          <div class="section-head facilities-head">
+            <h2>{t(lang, 'research.facilities')}</h2>
+            <p>{t(lang, 'research.facilitiesLead')}</p>
+          </div>
+          <ul class="fac-items">
+            {equipment.map((item) => {
+              const specs = txList(item.specs, lang);
+              return (
+                <li class="fac-card">
+                  {hasImage(item.photo) && (
+                    <a class="fac-photo" href={img(item.photo)} data-zoom>
+                      <img src={img(item.photo)} alt={item.name} loading="lazy" decoding="async" width="1000" height="1000" />
+                    </a>
+                  )}
+                  <div class="fac-body">
+                    <span class="fac-group">{tx(item.group, lang)}</span>
+                    <h3>{item.name}</h3>
+                    {item.kind && <p class="fac-kind">{tx(item.kind, lang)}</p>}
+                    {specs.length > 0 && (
+                      <ul class="fac-specs">
+                        {specs.map((sp) => (
+                          <li>{sp}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    )
   }
 
   <section class="section" id="projects">
@@ -270,6 +311,91 @@ const projectGroups = [
     font-size: 0.875rem;
   }
 
+  .facilities-head {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+
+  .facilities-head p {
+    color: var(--ink-2);
+  }
+
+  .fac-items {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .fac-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .fac-photo {
+    display: block;
+    aspect-ratio: 1 / 1;
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+
+  .fac-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .fac-photo:hover img {
+    transform: scale(1.03);
+  }
+
+  .fac-body {
+    padding: 14px 16px 16px;
+  }
+
+  .fac-group {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .fac-body h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .fac-kind {
+    margin-top: 2px;
+    font-size: 0.875rem;
+    color: var(--accent-ink);
+  }
+
+  .fac-specs {
+    list-style: none;
+    margin-top: 10px;
+    display: grid;
+    gap: 3px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 1080px) {
+    .fac-items {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   .projects + .projects {
     margin-top: 36px;
   }
@@ -323,6 +449,17 @@ const projectGroups = [
     }
 
     .projects li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fac-items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .fac-items {
       grid-template-columns: minmax(0, 1fr);
     }
   }

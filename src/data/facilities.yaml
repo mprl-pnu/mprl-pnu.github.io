@@ -1,0 +1,110 @@
+# ─────────────────────────────────────────────────────────────
+#  연구 인프라 (Research 페이지 하단 "연구 인프라" 섹션)
+#  적힌 순서대로 카드가 놓이고, 각 카드 위에 그룹 이름이 붙습니다.
+#  photo: facilities/파일명.jpg (정사각형 권장, 1000×1000 정도)
+#  specs: 핵심 사양 2~3줄 (한 줄에 ' · ' 로 구분)
+# ─────────────────────────────────────────────────────────────
+
+- group:
+    ko: 의료 로봇
+    en: Medical Robotics
+  items:
+    - name: KUKA LBR Med 14 R820
+      kind:
+        ko: 의료용 7축 협동로봇
+        en: 7-axis medical collaborative robot
+      photo: facilities/kuka-lbr-med.jpg
+      specs:
+        ko:
+          - 가반하중 14 kg · 작업반경 820 mm
+          - 전 관절 토크센서 · 반복정확도 ±0.15 mm
+        en:
+          - 14 kg payload · 820 mm reach
+          - Joint torque sensing · ±0.15 mm repeatability
+
+- group:
+    ko: 자기장 구동·시험
+    en: Magnetic Actuation & Testing
+  items:
+    - name: DXSB-130
+      kind:
+        ko: 가변 극간 전자석
+        en: Variable-gap electromagnet
+      photo: facilities/dxsb-130.jpg
+      specs:
+        ko:
+          - 최대 3.4 T (극면 Ø15 mm, 극간 5 mm)
+          - 극간 0–120 mm · 자극 직경 130 mm
+        en:
+          - Up to 3.4 T (Ø15 mm pole face, 5 mm gap)
+          - 0–120 mm adjustable gap · 130 mm pole diameter
+    - name: DX627515050
+      kind:
+        ko: 디지털 제어 직류 전원공급기
+        en: Digitally controlled DC power supply
+      photo: facilities/dc-power.jpg
+      specs:
+        ko:
+          - DC 0–150 V / 0–50 A · 최대 7.5 kW
+          - RS232 / RS485 원격 제어
+        en:
+          - DC 0–150 V / 0–50 A · 7.5 kW max
+          - RS232 / RS485 remote control
+
+- group:
+    ko: 해석·시뮬레이션
+    en: Simulation
+  items:
+    - name: COMSOL Multiphysics 6.4
+      kind:
+        ko: 구조·전자기 연성해석 워크스테이션
+        en: Structural–electromagnetic simulation workstation
+      photo: facilities/workstation.jpg
+      specs:
+        ko:
+          - Structural Mechanics · AC/DC 모듈
+          - Ryzen 9 9950X (16코어) · RAM 256 GB · RTX 5070 Ti
+        en:
+          - Structural Mechanics · AC/DC modules
+          - Ryzen 9 9950X (16 cores) · 256 GB RAM · RTX 5070 Ti
+
+- group:
+    ko: 시제품 제작
+    en: Prototyping
+  items:
+    - name: Bambu Lab P1S
+      kind:
+        ko: 밀폐형 FDM 3D 프린터 (AMS 다색)
+        en: Enclosed FDM 3D printer (AMS multi-material)
+      photo: facilities/bambu-p1s.jpg
+      specs:
+        ko:
+          - 출력 크기 256 × 256 × 256 mm
+          - 노즐 최고 300 °C · 최대 500 mm/s
+        en:
+          - 256 × 256 × 256 mm build volume
+          - Up to 300 °C nozzle · 500 mm/s
+    - name: Bambu Lab A1 mini
+      kind:
+        ko: 소형 FDM 3D 프린터
+        en: Compact FDM 3D printer
+      photo: facilities/bambu-a1mini.jpg
+      specs:
+        ko:
+          - 출력 크기 180 × 180 × 180 mm
+          - 노즐 최고 300 °C · 자동 보정
+        en:
+          - 180 × 180 × 180 mm build volume
+          - Up to 300 °C nozzle · auto calibration
+    - name: Anycubic Photon Mono M7 Pro
+      kind:
+        ko: 레진 3D 프린터 (MSLA)
+        en: Resin 3D printer (MSLA)
+      photo: facilities/photon-m7pro.jpg
+      specs:
+        ko:
+          - 출력 크기 223 × 126 × 230 mm
+          - 10.1인치 14K 모노 LCD
+        en:
+          - 223 × 126 × 230 mm build volume
+          - 10.1-inch 14K mono LCD
