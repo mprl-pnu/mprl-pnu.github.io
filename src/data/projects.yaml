@@ -5,6 +5,32 @@
 #  thrusts: research.yaml 의 id (선택)
 # ─────────────────────────────────────────────────────────────
 
+- start: 2026-07
+  end: 2027-06
+  confidential: true
+  sponsor:
+    ko: 한화에어로스페이스
+    en: Hanwha Aerospace
+
+- start: 2026-03
+  end: 2027-02
+  title:
+    ko: 극한환경용 Manipulation 기술 개발
+    en: Manipulation technology for extreme environments
+  sponsor:
+    ko: 첨단로봇 인력양성사업
+    en: Advanced Robotics Workforce Development Program
+
+- start: 2026-03
+  end: 2027-02
+  title:
+    ko: 로봇팔 기반 가이드와이어 및 카테터 자동 로딩 시스템 개발
+    en: Robot arm–based automatic loading system for guidewires and catheters
+  sponsor:
+    ko: 첨단로봇 인력양성사업
+    en: Advanced Robotics Workforce Development Program
+  thrusts: [medical]
+
 - start: 2026-01
   end: 2030-12
   title:

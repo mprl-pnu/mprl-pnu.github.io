@@ -68,14 +68,16 @@ pi:
 
 # ─────────────────────────────────────────────────────────────
 #  재학생
-#  role: phd(박사) | ms(석사) | integrated(석박통합) | grad(대학원생) | undergrad(학부연구생) | staff(연구원)
+#  role: phd(박사) | ms(석사) | ms_incoming(석사 예정) | integrated(석박통합) | grad(대학원생) | undergrad(학부연구생) | staff(연구원)
 #  name: { ko: 한글, en: English } 로 적으면 언어별로 표시됩니다.
 #  since: 입학/합류 연도 (선택)
+#  note: 이름 아래에 표시할 한 줄 (선택, 예: 졸업 예정 · 취업처)
 #  lab_manager: true → 랩장 표시 + 연락처·모집 페이지에 이메일 노출 (한 명만, email 필수)
 # ─────────────────────────────────────────────────────────────
 members:
   - name: { ko: 이수*, en: Su-* Lee }
     role: grad   # TODO: ms / phd 로 구분
+    note: { ko: 졸업 예정 · 현대자동차 입사 예정, en: Graduating soon · Joining Hyundai Motor Company }
     photo: people/su-lee.jpg
     topics: [Magnetically Actuated Robot Design, Mechanical Design Optimization]
   - name: { ko: 김효*, en: Hyo-* Kim }
@@ -100,6 +102,9 @@ members:
     role: grad
     photo: people/bo-kim.jpg
     topics: [Magnetically Actuated Robot Design]
+  - name: { ko: 이준*, en: Jun-* Lee }
+    role: ms_incoming   # 석사 입학 후 ms 로 변경
+    photo: people/jun-lee.jpg
 
 # ─────────────────────────────────────────────────────────────
 #  졸업생 (degree: ms | phd | undergrad, year: 졸업연도, now: 현재 소속) — degree, year는 선택

@@ -81,7 +81,7 @@ const newsSchema = z.array(
     .refine((n) => n.ko || n.en, { message: 'ko 또는 en 문구가 필요합니다' }),
 );
 
-const ROLES = ['phd', 'ms', 'integrated', 'grad', 'undergrad', 'staff'] as const;
+const ROLES = ['phd', 'ms', 'ms_incoming', 'integrated', 'grad', 'undergrad', 'staff'] as const;
 const DEGREES = ['phd', 'ms', 'undergrad'] as const;
 
 const peopleSchema = z.object({
@@ -104,6 +104,7 @@ const peopleSchema = z.object({
         role: z.enum(ROLES, { message: `role은 ${ROLES.join(' | ')} 중 하나여야 합니다` }),
         photo: z.string().optional(),
         since: z.union([z.string(), z.number()]).optional(),
+        note: text.optional(),
         email: z.string().optional(),
         lab_manager: z.boolean().default(false),
         topics: textList.optional(),
